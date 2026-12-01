@@ -1,6 +1,6 @@
 import { StrictMode, Suspense, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { HashRouter, Routes, Route } from 'react-router-dom'
 import '@/assets/styles/App.css'
 import '@/assets/styles/ui/index.css'
 import App from './App.tsx'
@@ -13,7 +13,8 @@ const Gesture = lazy(() => import('./pages/Gesture.tsx'))
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
+    {/* hash 路由：静态托管没有前端路由回退，刷新/直接分享子页面才不 404 */}
+    <HashRouter>
       <Routes>
         <Route element={<App />}>
           <Route index element={<Home />} />
@@ -29,6 +30,6 @@ createRoot(document.getElementById('root')!).render(
           />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   </StrictMode>,
 )

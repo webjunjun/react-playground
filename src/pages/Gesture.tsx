@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import ParticleField from '@/gesture/ParticleField'
 import CameraPreview from '@/gesture/CameraPreview'
 import CameraNotice from '@/gesture/CameraNotice'
@@ -9,8 +10,10 @@ import { isHandheldDevice } from '@/gesture/device'
 import '@/assets/styles/gesture.css'
 
 export default function Gesture() {
+  // hash 路由下查询串在 # 之后，window.location.search 读不到，走路由的 location
+  const { search } = useLocation()
   const [shapeId, setShapeId] = useState<ShapeId>(() => {
-    const preset = new URLSearchParams(window.location.search).get('shape')
+    const preset = new URLSearchParams(search).get('shape')
     return preset && (SHAPE_IDS as string[]).includes(preset) ? (preset as ShapeId) : 'nebula'
   })
   const pointerRef = useRef({ x: 0, y: 0 })
@@ -60,12 +63,12 @@ export default function Gesture() {
   const dotClass = showError || showTrackerError ? ' is-error' : tracking ? ' is-live' : ''
 
   useEffect(() => {
-    if (!new URLSearchParams(window.location.search).has('debug')) return
+    if (!new URLSearchParams(search).has('debug')) return
     const store = window as unknown as { __dbg?: Record<string, unknown> }
     store.__dbg = { frames: 0 }
     const id = window.setInterval(() => setDebug({ ...store.__dbg }), 300)
     return () => window.clearInterval(id)
-  }, [])
+  }, [search])
 
   useEffect(() => {
     const onPointerMove = (e: PointerEvent) => {

@@ -4,8 +4,8 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  // GitHub Pages 项目站点路径：https://<user>.github.io/react-playground/
-  base: '/react-playground/',
+  // 部署在 Trae 站点根路径下，使用相对路径以适配任意部署目录
+  base: './',
   plugins: [react()],
   resolve: {
     alias: {
